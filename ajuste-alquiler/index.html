@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ajuste de alquiler: por porcentaje o índice | dosmasdos</title>
+<meta name="description" content="Calculá el nuevo valor de tu alquiler aplicando un porcentaje fijo, un índice (ICL, IPC u otro) o variaciones mensuales acumuladas.">
+<link rel="canonical" href="https://dosmasdos.online/ajuste-alquiler/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="dosmasdos">
+<meta property="og:title" content="Calculadora de ajuste de alquiler: por porcentaje o índice | dosmasdos">
+<meta property="og:description" content="Calculá el nuevo valor de tu alquiler aplicando un porcentaje fijo, un índice (ICL, IPC u otro) o variaciones mensuales acumuladas.">
+<meta property="og:url" content="https://dosmasdos.online/ajuste-alquiler/">
+<meta name="theme-color" content="#1B3FF0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué índice se usa para ajustar el alquiler?","acceptedAnswer":{"@type":"Answer","text":"El que hayan pactado las partes en el contrato: puede ser el ICL, el IPC, un porcentaje fijo u otro mecanismo. Esta calculadora aplica la cuenta, pero no decide cuál corresponde."}},{"@type":"Question","name":"¿Dónde consigo el valor del índice?","acceptedAnswer":{"@type":"Answer","text":"En los sitios oficiales: el BCRA publica el ICL y el INDEC publica la inflación mensual (IPC). Copiá los valores del período que indique tu contrato."}},{"@type":"Question","name":"¿Por qué se componen las variaciones mensuales?","acceptedAnswer":{"@type":"Answer","text":"Porque cada mes se aplica sobre el valor ya ajustado. Sumar los porcentajes daría un resultado menor al real."}},{"@type":"Question","name":"¿Cada cuánto se ajusta?","acceptedAnswer":{"@type":"Answer","text":"Depende de la periodicidad acordada en el contrato (por ejemplo, trimestral, cuatrimestral o semestral)."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">2+2</span><span>dosmasdos</span></a>
+    <nav class="nav" aria-label="Herramientas"><a href="/monotributo/">Monotributo</a><a href="/aguinaldo/">Aguinaldo (SAC)</a><a href="/sueldo-neto/">Sueldo neto</a><a href="/ajuste-alquiler/" aria-current="page">Ajuste de alquiler</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <h1>Calculadora de ajuste de alquiler</h1>
+  <p class="lead">Calculá cuánto queda tu alquiler después del ajuste, con el método que figure en tu contrato.</p>
+  
+  
+  <form class="calc" data-calc="alquiler" novalidate>
+    <div class="campo">
+      <label for="monto">Alquiler actual</label>
+      <div class="campo-prefijo"><span>$</span><input id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 600.000"></div>
+    </div>
+    <div class="campo">
+      <label for="metodo">Cómo se ajusta tu contrato</label>
+      <select id="metodo" name="metodo">
+        <option value="pct">Con un porcentaje que ya conozco</option>
+        <option value="indice">Con un índice (valor inicial y final)</option>
+        <option value="vars">Con variaciones mensuales acumuladas</option>
+      </select>
+    </div>
+    <div class="campo" data-metodo="pct">
+      <label for="pct">Porcentaje de aumento</label>
+      <input id="pct" name="pct" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 25,5">
+    </div>
+    <div class="fila-campos" data-metodo="indice" hidden>
+      <div class="campo">
+        <label for="ini">Índice al inicio del período</label>
+        <input id="ini" name="ini" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 12,35">
+      </div>
+      <div class="campo">
+        <label for="fin">Índice al final del período</label>
+        <input id="fin" name="fin" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 15,80">
+      </div>
+    </div>
+    <div class="campo" data-metodo="vars" hidden>
+      <label for="vars">Variación de cada mes (%)</label>
+      <textarea id="vars" name="vars" placeholder="Ej: 2,5; 3,1; 2,8"></textarea>
+      <small>Separalas con espacios, punto y coma o un renglón por mes. Se componen mes a mes.</small>
+    </div>
+    <div class="resultado" aria-live="polite" hidden></div>
+  </form>
+  
+  <h2>Cómo se calcula el ajuste</h2>
+  <ul>
+    <li><strong>Porcentaje:</strong> nuevo alquiler = alquiler × (1 + porcentaje ÷ 100).</li>
+    <li><strong>Índice:</strong> la variación es (índice final ÷ índice inicial) − 1. Sirve para el ICL, el CAC u otros índices que se publican como un número.</li>
+    <li><strong>Variaciones mensuales:</strong> se multiplican los factores de cada mes: (1 + v₁) × (1 + v₂) × … Así se obtiene la inflación acumulada del período, por ejemplo con los datos mensuales del IPC.</li>
+  </ul>
+  <p>Los índices los publican organismos oficiales: el Banco Central (BCRA) publica el ICL y el INDEC el IPC. El método, el índice y cada cuánto se ajusta lo define tu contrato, así que revisá esa cláusula antes de aplicar la cuenta.</p>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué índice se usa para ajustar el alquiler?</summary><p>El que hayan pactado las partes en el contrato: puede ser el ICL, el IPC, un porcentaje fijo u otro mecanismo. Esta calculadora aplica la cuenta, pero no decide cuál corresponde.</p></details>
+<details><summary>¿Dónde consigo el valor del índice?</summary><p>En los sitios oficiales: el BCRA publica el ICL y el INDEC publica la inflación mensual (IPC). Copiá los valores del período que indique tu contrato.</p></details>
+<details><summary>¿Por qué se componen las variaciones mensuales?</summary><p>Porque cada mes se aplica sobre el valor ya ajustado. Sumar los porcentajes daría un resultado menor al real.</p></details>
+<details><summary>¿Cada cuánto se ajusta?</summary><p>Depende de la periodicidad acordada en el contrato (por ejemplo, trimestral, cuatrimestral o semestral).</p></details>
+  <h2>Otras herramientas</h2>
+  <div class="relacionadas"><a class="tarjeta" href="/monotributo/"><span class="tag">Impuestos</span><h3>Monotributo</h3><p>Categoría y cuota según tu facturación</p></a>
+<a class="tarjeta" href="/aguinaldo/"><span class="tag">Trabajo</span><h3>Aguinaldo (SAC)</h3><p>Cuánto te toca en junio y diciembre</p></a>
+<a class="tarjeta" href="/sueldo-neto/"><span class="tag">Trabajo</span><h3>Sueldo neto</h3><p>De bruto a neto, y al revés</p></a></div>
+  <p class="legal">Esta herramienta es solo una referencia y no constituye asesoramiento profesional. Verificá siempre los valores con la fuente oficial o con un profesional antes de tomar decisiones.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div>
+      <strong>dosmasdos</strong><br>
+      Herramientas orientativas. No reemplazan el consejo de un contador o abogado.
+    </div>
+    <nav aria-label="Información">
+      <a href="/sobre/">Sobre el sitio</a>
+      <a href="/privacidad/">Privacidad</a>
+      <a href="mailto:info@dosmasdos.online">Contacto</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/datos.js" defer></script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

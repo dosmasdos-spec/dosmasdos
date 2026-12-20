@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de aguinaldo (SAC): completo y proporcional | dosmasdos</title>
+<meta name="description" content="Calculá tu aguinaldo de junio o diciembre según tu mejor sueldo del semestre y tu fecha de ingreso. Incluye el neto estimado.">
+<link rel="canonical" href="https://dosmasdos.online/aguinaldo/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="dosmasdos">
+<meta property="og:title" content="Calculadora de aguinaldo (SAC): completo y proporcional | dosmasdos">
+<meta property="og:description" content="Calculá tu aguinaldo de junio o diciembre según tu mejor sueldo del semestre y tu fecha de ingreso. Incluye el neto estimado.">
+<meta property="og:url" content="https://dosmasdos.online/aguinaldo/">
+<meta name="theme-color" content="#1B3FF0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuándo se cobra el aguinaldo?","acceptedAnswer":{"@type":"Answer","text":"Se paga dos veces por año: la primera cuota hasta el 30 de junio y la segunda hasta el 18 de diciembre."}},{"@type":"Question","name":"¿Qué es la mejor remuneración del semestre?","acceptedAnswer":{"@type":"Answer","text":"Es el sueldo mensual más alto del período, tomando los conceptos normales y habituales. No se promedia: se toma el mes más alto."}},{"@type":"Question","name":"¿Qué pasa si no trabajé todo el semestre?","acceptedAnswer":{"@type":"Answer","text":"Se paga la parte proporcional a los días trabajados. Podés cargar tu fecha de ingreso para verlo."}},{"@type":"Question","name":"¿Los monotributistas cobran aguinaldo?","acceptedAnswer":{"@type":"Answer","text":"No. Es un derecho de los trabajadores en relación de dependencia, de los jubilados y de los beneficiarios de otras prestaciones, pero no de los monotributistas."}},{"@type":"Question","name":"¿El aguinaldo tiene descuentos?","acceptedAnswer":{"@type":"Answer","text":"Sí: se aplican los mismos aportes que al sueldo (jubilación, PAMI y obra social). Según tu caso pueden sumarse Ganancias o cuota sindical."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">2+2</span><span>dosmasdos</span></a>
+    <nav class="nav" aria-label="Herramientas"><a href="/monotributo/">Monotributo</a><a href="/aguinaldo/" aria-current="page">Aguinaldo (SAC)</a><a href="/sueldo-neto/">Sueldo neto</a><a href="/ajuste-alquiler/">Ajuste de alquiler</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <h1>Calculadora de aguinaldo</h1>
+  <p class="lead">Calculá el Sueldo Anual Complementario de junio o diciembre, completo o proporcional si ingresaste a mitad del semestre.</p>
+  
+  
+  <form class="calc" data-calc="aguinaldo" novalidate>
+    <div class="campo">
+      <label for="mejor">Mejor remuneración mensual bruta del semestre</label>
+      <div class="campo-prefijo"><span>$</span><input id="mejor" name="mejor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 1.200.000"></div>
+      <small>La más alta de los seis meses, incluyendo adicionales normales y habituales (por ejemplo horas extra o comisiones fijas).</small>
+    </div>
+    <div class="fila-campos">
+      <div class="campo">
+        <label for="sem">Semestre</label>
+        <select id="sem" name="sem">
+          <option value="1">1.º (enero a junio)</option>
+          <option value="2">2.º (julio a diciembre)</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="anio">Año</label>
+        <input id="anio" name="anio" type="number" inputmode="numeric" min="2000" max="2100">
+      </div>
+    </div>
+    <div class="campo">
+      <label for="ingreso">Fecha de ingreso (opcional)</label>
+      <input id="ingreso" name="ingreso" type="date">
+      <small>Completalo solo si ingresaste durante el semestre. Si trabajaste todo el período, dejalo vacío.</small>
+    </div>
+    <div class="resultado" aria-live="polite" hidden></div>
+  </form>
+  
+  <h2>Cómo se calcula el aguinaldo</h2>
+  <p>El aguinaldo equivale al <strong>50% de la mejor remuneración mensual</strong> devengada en el semestre. Si trabajaste todo el período, ese es el monto completo.</p>
+  <p>Si ingresaste después del primer día del semestre, se calcula en proporción al tiempo trabajado:</p>
+  <p><strong>Aguinaldo = (mejor remuneración ÷ 2) × días trabajados ÷ días del semestre</strong></p>
+  <p>El primer semestre tiene 181 días (182 en año bisiesto) y el segundo, 184. Se paga en dos cuotas: la del primer semestre hasta el 30 de junio y la del segundo hasta el 18 de diciembre.</p>
+  <p>El neto que mostramos es una estimación con los aportes habituales de un empleado (jubilación, PAMI y obra social, 17% en total).</p>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuándo se cobra el aguinaldo?</summary><p>Se paga dos veces por año: la primera cuota hasta el 30 de junio y la segunda hasta el 18 de diciembre.</p></details>
+<details><summary>¿Qué es la mejor remuneración del semestre?</summary><p>Es el sueldo mensual más alto del período, tomando los conceptos normales y habituales. No se promedia: se toma el mes más alto.</p></details>
+<details><summary>¿Qué pasa si no trabajé todo el semestre?</summary><p>Se paga la parte proporcional a los días trabajados. Podés cargar tu fecha de ingreso para verlo.</p></details>
+<details><summary>¿Los monotributistas cobran aguinaldo?</summary><p>No. Es un derecho de los trabajadores en relación de dependencia, de los jubilados y de los beneficiarios de otras prestaciones, pero no de los monotributistas.</p></details>
+<details><summary>¿El aguinaldo tiene descuentos?</summary><p>Sí: se aplican los mismos aportes que al sueldo (jubilación, PAMI y obra social). Según tu caso pueden sumarse Ganancias o cuota sindical.</p></details>
+  <h2>Otras herramientas</h2>
+  <div class="relacionadas"><a class="tarjeta" href="/monotributo/"><span class="tag">Impuestos</span><h3>Monotributo</h3><p>Categoría y cuota según tu facturación</p></a>
+<a class="tarjeta" href="/sueldo-neto/"><span class="tag">Trabajo</span><h3>Sueldo neto</h3><p>De bruto a neto, y al revés</p></a>
+<a class="tarjeta" href="/ajuste-alquiler/"><span class="tag">Vivienda</span><h3>Ajuste de alquiler</h3><p>El nuevo valor con el índice de tu contrato</p></a></div>
+  <p class="legal">Esta herramienta es solo una referencia y no constituye asesoramiento profesional. Verificá siempre los valores con la fuente oficial o con un profesional antes de tomar decisiones.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div>
+      <strong>dosmasdos</strong><br>
+      Herramientas orientativas. No reemplazan el consejo de un contador o abogado.
+    </div>
+    <nav aria-label="Información">
+      <a href="/sobre/">Sobre el sitio</a>
+      <a href="/privacidad/">Privacidad</a>
+      <a href="mailto:info@dosmasdos.online">Contacto</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/datos.js" defer></script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

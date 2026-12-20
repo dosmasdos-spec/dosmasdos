@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de monotributo: categoría y cuota según tus ingresos | dosmasdos</title>
+<meta name="description" content="Calculá en qué categoría de monotributo estás, cuánto pagás por mes y cuánto te queda para facturar. Valores de ARCA vigentes desde el 1 de agosto de 2026.">
+<link rel="canonical" href="https://dosmasdos.online/monotributo/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="dosmasdos">
+<meta property="og:title" content="Calculadora de monotributo: categoría y cuota según tus ingresos | dosmasdos">
+<meta property="og:description" content="Calculá en qué categoría de monotributo estás, cuánto pagás por mes y cuánto te queda para facturar. Valores de ARCA vigentes desde el 1 de agosto de 2026.">
+<meta property="og:url" content="https://dosmasdos.online/monotributo/">
+<meta name="theme-color" content="#1B3FF0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuándo se recategoriza el monotributo?","acceptedAnswer":{"@type":"Answer","text":"La recategorización es semestral: se hace dos veces por año, y ARCA publica los plazos en cada oportunidad. Los topes y cuotas se actualizan por inflación cada seis meses."}},{"@type":"Question","name":"¿Qué incluye la cuota mensual?","acceptedAnswer":{"@type":"Answer","text":"Tres componentes: el impuesto integrado, el aporte al sistema previsional (SIPA) y la cobertura de obra social. Por eso lo que pagás es un único importe por mes."}},{"@type":"Question","name":"¿Qué pasa si supero el tope de la categoría K?","acceptedAnswer":{"@type":"Answer","text":"Si tus ingresos superan el máximo del régimen simplificado, tenés que pasar al régimen general (IVA y Ganancias). Conviene consultarlo con un contador antes de que ocurra."}},{"@type":"Question","name":"¿Los ingresos se cuentan por mes o por año?","acceptedAnswer":{"@type":"Answer","text":"El tope es anual, y se mide con lo facturado en los últimos 12 meses. Dividirlo por 12 sirve de guía, pero lo que cuenta es el acumulado."}},{"@type":"Question","name":"¿De dónde salen los valores?","acceptedAnswer":{"@type":"Answer","text":"De la tabla oficial de ARCA vigente desde el 1 de agosto de 2026. Los verificamos contra la página del organismo cada vez que se actualizan."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">2+2</span><span>dosmasdos</span></a>
+    <nav class="nav" aria-label="Herramientas"><a href="/monotributo/" aria-current="page">Monotributo</a><a href="/aguinaldo/">Aguinaldo (SAC)</a><a href="/sueldo-neto/">Sueldo neto</a><a href="/ajuste-alquiler/">Ajuste de alquiler</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <h1>Calculadora de monotributo</h1>
+  <p class="lead">Ingresá cuánto facturaste y te decimos en qué categoría estás, cuánto pagás por mes y cuánto margen te queda antes de pasar a la siguiente.</p>
+  <p class="vigencia">Valores de ARCA vigentes desde el 1 de agosto de 2026</p>
+  <p class="aviso-vencido" id="aviso-vencido" hidden><strong>Atención:</strong> ARCA actualiza las escalas cada seis meses y estos valores podrían estar desactualizados. Confirmalos en <a href="https://www.arca.gob.ar/monotributo/categorias.asp" rel="noopener">arca.gob.ar</a>.</p>
+  
+  <form class="calc" data-calc="monotributo" novalidate>
+    <fieldset class="seg">
+      <legend class="etiqueta" style="position:absolute;left:-9999px">Período de ingresos</legend>
+      <label><input type="radio" name="modo" value="anual" checked><span>Últimos 12 meses</span></label>
+      <label><input type="radio" name="modo" value="mensual"><span>Promedio mensual</span></label>
+    </fieldset>
+    <div class="campo">
+      <label for="ingresos">Ingresos brutos facturados</label>
+      <div class="campo-prefijo"><span>$</span><input id="ingresos" name="ingresos" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 15.000.000"></div>
+      <small>Sumá todo lo facturado en los últimos 12 meses. Si elegís promedio mensual, lo multiplicamos por 12.</small>
+    </div>
+    <div class="campo">
+      <label for="actividad">Tipo de actividad</label>
+      <select id="actividad" name="actividad">
+        <option value="servicios">Prestación de servicios</option>
+        <option value="bienes">Venta de bienes</option>
+      </select>
+    </div>
+    <div class="resultado" aria-live="polite" hidden></div>
+  </form>
+  
+  <h2>Escala del monotributo</h2>
+  <p>Estas son las categorías vigentes desde el 1 de agosto de 2026. La cuota mensual incluye el impuesto integrado, el aporte jubilatorio y la obra social.</p>
+  <div class="tabla-wrap">
+    <table>
+      <caption>Fuente: <a href="https://www.arca.gob.ar/monotributo/categorias.asp" rel="noopener">ARCA</a>. Cuota mensual para un titular sin adherentes en la obra social.</caption>
+      <thead><tr><th>Cat.</th><th>Tope anual</th><th>Cuota servicios</th><th>Cuota bienes</th></tr></thead>
+      <tbody>
+<tr><td>A</td><td>$ 12.009.410,45</td><td>$ 49.527,18</td><td>$ 49.527,18</td></tr>
+<tr><td>B</td><td>$ 17.595.182,74</td><td>$ 56.379,08</td><td>$ 56.379,08</td></tr>
+<tr><td>C</td><td>$ 24.670.494,31</td><td>$ 66.020,12</td><td>$ 64.530,58</td></tr>
+<tr><td>D</td><td>$ 30.628.651,43</td><td>$ 84.612,93</td><td>$ 82.564,81</td></tr>
+<tr><td>E</td><td>$ 36.028.231,33</td><td>$ 119.811,45</td><td>$ 108.267,51</td></tr>
+<tr><td>F</td><td>$ 45.151.659,41</td><td>$ 150.784,21</td><td>$ 129.930,65</td></tr>
+<tr><td>G</td><td>$ 53.995.798,87</td><td>$ 230.312,94</td><td>$ 158.815,05</td></tr>
+<tr><td>H</td><td>$ 81.924.660,37</td><td>$ 522.706,68</td><td>$ 317.895,01</td></tr>
+<tr><td>I</td><td>$ 91.699.761,90</td><td>$ 963.747,86</td><td>$ 474.992,78</td></tr>
+<tr><td>J</td><td>$ 105.012.519,20</td><td>$ 1.167.299,76</td><td>$ 580.793,69</td></tr>
+<tr><td>K</td><td>$ 126.610.838,75</td><td>$ 1.614.446,04</td><td>$ 702.103,24</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Cómo se calcula</h2>
+  <p>La categoría es la primera cuyo tope anual alcanza para tus ingresos brutos de los últimos 12 meses. Si facturás exactamente el tope, seguís en esa categoría; un peso más y pasás a la siguiente. La cuota depende de la categoría y de si prestás servicios o vendés bienes (desde la categoría C la cuota de servicios es mayor).</p>
+  <p>Además de los ingresos, ARCA mira otros parámetros: superficie afectada, energía eléctrica consumida, alquileres devengados y precio unitario máximo de venta. Esta calculadora solo evalúa la facturación, así que el resultado es un piso: si otro parámetro te ubica más arriba, esa será tu categoría.</p>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuándo se recategoriza el monotributo?</summary><p>La recategorización es semestral: se hace dos veces por año, y ARCA publica los plazos en cada oportunidad. Los topes y cuotas se actualizan por inflación cada seis meses.</p></details>
+<details><summary>¿Qué incluye la cuota mensual?</summary><p>Tres componentes: el impuesto integrado, el aporte al sistema previsional (SIPA) y la cobertura de obra social. Por eso lo que pagás es un único importe por mes.</p></details>
+<details><summary>¿Qué pasa si supero el tope de la categoría K?</summary><p>Si tus ingresos superan el máximo del régimen simplificado, tenés que pasar al régimen general (IVA y Ganancias). Conviene consultarlo con un contador antes de que ocurra.</p></details>
+<details><summary>¿Los ingresos se cuentan por mes o por año?</summary><p>El tope es anual, y se mide con lo facturado en los últimos 12 meses. Dividirlo por 12 sirve de guía, pero lo que cuenta es el acumulado.</p></details>
+<details><summary>¿De dónde salen los valores?</summary><p>De la tabla oficial de ARCA vigente desde el 1 de agosto de 2026. Los verificamos contra la página del organismo cada vez que se actualizan.</p></details>
+  <h2>Otras herramientas</h2>
+  <div class="relacionadas"><a class="tarjeta" href="/aguinaldo/"><span class="tag">Trabajo</span><h3>Aguinaldo (SAC)</h3><p>Cuánto te toca en junio y diciembre</p></a>
+<a class="tarjeta" href="/sueldo-neto/"><span class="tag">Trabajo</span><h3>Sueldo neto</h3><p>De bruto a neto, y al revés</p></a>
+<a class="tarjeta" href="/ajuste-alquiler/"><span class="tag">Vivienda</span><h3>Ajuste de alquiler</h3><p>El nuevo valor con el índice de tu contrato</p></a></div>
+  <p class="legal">Esta herramienta es solo una referencia y no constituye asesoramiento profesional. Verificá siempre los valores con la fuente oficial o con un profesional antes de tomar decisiones.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div>
+      <strong>dosmasdos</strong><br>
+      Herramientas orientativas. No reemplazan el consejo de un contador o abogado.
+    </div>
+    <nav aria-label="Información">
+      <a href="/sobre/">Sobre el sitio</a>
+      <a href="/privacidad/">Privacidad</a>
+      <a href="mailto:info@dosmasdos.online">Contacto</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/datos.js" defer></script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

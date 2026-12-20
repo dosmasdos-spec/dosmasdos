@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sueldo neto: de bruto a neto y al revés | dosmasdos</title>
+<meta name="description" content="Calculá tu sueldo neto a partir del bruto (o el bruto a partir del neto) con los descuentos de jubilación, PAMI y obra social.">
+<link rel="canonical" href="https://dosmasdos.online/sueldo-neto/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="dosmasdos">
+<meta property="og:title" content="Calculadora de sueldo neto: de bruto a neto y al revés | dosmasdos">
+<meta property="og:description" content="Calculá tu sueldo neto a partir del bruto (o el bruto a partir del neto) con los descuentos de jubilación, PAMI y obra social.">
+<meta property="og:url" content="https://dosmasdos.online/sueldo-neto/">
+<meta name="theme-color" content="#1B3FF0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué porcentaje se descuenta del sueldo bruto?","acceptedAnswer":{"@type":"Answer","text":"Los aportes de ley suman 17% (11% jubilación, 3% PAMI y 3% obra social). A eso puede sumarse la cuota sindical y, en sueldos altos, Ganancias."}},{"@type":"Question","name":"¿Por qué mi recibo no coincide exactamente?","acceptedAnswer":{"@type":"Answer","text":"Puede haber conceptos propios de tu convenio, adicionales no remunerativos, cuota sindical, aportes a obras sociales con adicionales o retención de Ganancias. Esta calculadora es una referencia."}},{"@type":"Question","name":"¿Cómo paso de neto a bruto?","acceptedAnswer":{"@type":"Answer","text":"Dividiendo el neto por uno menos la suma de los porcentajes descontados. Con 17%, bruto = neto ÷ 0,83."}},{"@type":"Question","name":"¿El empleador paga algo más?","acceptedAnswer":{"@type":"Answer","text":"Sí. Además de los aportes que se descuentan, el empleador paga contribuciones patronales sobre el sueldo. Esta herramienta muestra solo lo que ve el trabajador."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap-wide">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">2+2</span><span>dosmasdos</span></a>
+    <nav class="nav" aria-label="Herramientas"><a href="/monotributo/">Monotributo</a><a href="/aguinaldo/">Aguinaldo (SAC)</a><a href="/sueldo-neto/" aria-current="page">Sueldo neto</a><a href="/ajuste-alquiler/">Ajuste de alquiler</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="wrap">
+  <h1>Calculadora de sueldo neto</h1>
+  <p class="lead">Pasá de sueldo bruto a neto con los descuentos de ley, o calculá cuánto bruto necesitás para llevarte un neto determinado.</p>
+  
+  
+  <form class="calc" data-calc="sueldo" novalidate>
+    <fieldset class="seg">
+      <legend class="etiqueta" style="position:absolute;left:-9999px">Qué querés calcular</legend>
+      <label><input type="radio" name="modo" value="bruto" checked><span>Tengo el bruto</span></label>
+      <label><input type="radio" name="modo" value="neto"><span>Tengo el neto</span></label>
+    </fieldset>
+    <div class="campo">
+      <label for="monto">Monto mensual</label>
+      <div class="campo-prefijo"><span>$</span><input id="monto" name="monto" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 1.500.000"></div>
+    </div>
+    <div class="campo">
+      <label for="sindicato">Cuota sindical (%, opcional)</label>
+      <input id="sindicato" name="sindicato" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 2">
+      <small>Depende de tu convenio. Si no estás seguro, dejalo vacío: figura en tu recibo de sueldo.</small>
+    </div>
+    <div class="resultado" aria-live="polite" hidden></div>
+  </form>
+  
+  <h2>Qué se descuenta del sueldo</h2>
+  <p>A un empleado en relación de dependencia se le descuenta sobre el sueldo bruto:</p>
+  <ul>
+    <li><strong>Jubilación:</strong> 11%</li>
+    <li><strong>Ley 19.032 (PAMI):</strong> 3%</li>
+    <li><strong>Obra social:</strong> 3%</li>
+  </ul>
+  <p>En total son <strong>17%</strong>, más la cuota sindical si corresponde. Para pasar de neto a bruto se divide el neto por (1 − porcentaje total descontado).</p>
+  <p>Esta herramienta no calcula el impuesto a las Ganancias de cuarta categoría ni aplica el tope máximo de base imponible que ANSES fija para los aportes, por lo que en sueldos altos el resultado puede diferir de tu recibo.</p>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué porcentaje se descuenta del sueldo bruto?</summary><p>Los aportes de ley suman 17% (11% jubilación, 3% PAMI y 3% obra social). A eso puede sumarse la cuota sindical y, en sueldos altos, Ganancias.</p></details>
+<details><summary>¿Por qué mi recibo no coincide exactamente?</summary><p>Puede haber conceptos propios de tu convenio, adicionales no remunerativos, cuota sindical, aportes a obras sociales con adicionales o retención de Ganancias. Esta calculadora es una referencia.</p></details>
+<details><summary>¿Cómo paso de neto a bruto?</summary><p>Dividiendo el neto por uno menos la suma de los porcentajes descontados. Con 17%, bruto = neto ÷ 0,83.</p></details>
+<details><summary>¿El empleador paga algo más?</summary><p>Sí. Además de los aportes que se descuentan, el empleador paga contribuciones patronales sobre el sueldo. Esta herramienta muestra solo lo que ve el trabajador.</p></details>
+  <h2>Otras herramientas</h2>
+  <div class="relacionadas"><a class="tarjeta" href="/monotributo/"><span class="tag">Impuestos</span><h3>Monotributo</h3><p>Categoría y cuota según tu facturación</p></a>
+<a class="tarjeta" href="/aguinaldo/"><span class="tag">Trabajo</span><h3>Aguinaldo (SAC)</h3><p>Cuánto te toca en junio y diciembre</p></a>
+<a class="tarjeta" href="/ajuste-alquiler/"><span class="tag">Vivienda</span><h3>Ajuste de alquiler</h3><p>El nuevo valor con el índice de tu contrato</p></a></div>
+  <p class="legal">Esta herramienta es solo una referencia y no constituye asesoramiento profesional. Verificá siempre los valores con la fuente oficial o con un profesional antes de tomar decisiones.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div>
+      <strong>dosmasdos</strong><br>
+      Herramientas orientativas. No reemplazan el consejo de un contador o abogado.
+    </div>
+    <nav aria-label="Información">
+      <a href="/sobre/">Sobre el sitio</a>
+      <a href="/privacidad/">Privacidad</a>
+      <a href="mailto:info@dosmasdos.online">Contacto</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/datos.js" defer></script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
